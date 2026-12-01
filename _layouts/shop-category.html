@@ -6,12 +6,17 @@ layout: default
     <a class="shop-back" href="{{ '/' | relative_url }}#disciplines">← What I can create</a>
     <div class="section-head shop-heading">
       <div><div class="eyebrow">Shop / {{ page.category | escape }}</div><h1>{{ page.category | escape }}</h1></div>
-      <p>Browse artwork and products in this category.</p>
+      <p>{% if page.category_slug == "all" %}Browse all available artwork and products in one place.{% else %}Browse artwork and products in this category.{% endif %}</p>
     </div>
     <nav class="shop-category-nav" aria-label="Shop categories">
+      <a{% if page.category_slug == "all" %} class="active" aria-current="page"{% endif %} href="{{ '/shop/' | relative_url }}">All</a>
       {% for category in site.data.shop_categories %}<a{% if category.slug == page.category_slug %} class="active" aria-current="page"{% endif %} href="{{ category.slug | prepend: '/shop/' | append: '/' | relative_url }}">{{ category.name }}</a>{% endfor %}
     </nav>
-    {% assign category_products = site.products | where: "category", page.category | sort: "order" %}
+    {% if page.category_slug == "all" %}
+      {% assign category_products = site.products | sort: "title" %}
+    {% else %}
+      {% assign category_products = site.products | where: "category", page.category | sort: "order" %}
+    {% endif %}
     {% if category_products.size > 0 %}
       <div class="grid product-grid">
         {% for product in category_products %}

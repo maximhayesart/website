@@ -27,7 +27,23 @@ layout: default
             <div class="work-meta product-meta"><div><small class="project-id">{{ product.category | upcase | escape }}{% if product.sku %} · {{ product.sku | escape }}{% endif %}</small><a class="product-title" href="{{ product.url | relative_url }}">{{ product.title | escape }}</a></div><div class="product-pricing">{% if product.sale_price %}{% if product.price %}<del class="product-old-price">{% if product_currency == "USD" %}${{ product.price }}{% else %}{{ product.price }} {{ product_currency | escape }}{% endif %}</del>{% endif %}<span class="product-sale-price">Sale {% if product_currency == "USD" %}${{ product.sale_price }}{% else %}{{ product.sale_price }} {{ product_currency | escape }}{% endif %}</span>{% elsif product.price %}<span class="product-price">{% if product_currency == "USD" %}${{ product.price }}{% else %}{{ product.price }} {{ product_currency | escape }}{% endif %}</span>{% endif %}</div></div>
             {% if product.images.size > 1 %}<p class="product-description">Multiple images available</p>{% endif %}
             {% include shop-rights-note.html %}
-            {% if product.stripe_payment_link %}<a class="shop-buy-button" href="{{ product.stripe_payment_link | escape }}">Buy now <span aria-hidden="true">↗</span></a>{% endif %}
+            {% assign checkout_price = product.sale_price | default: product.price %}
+            {% if checkout_price %}
+              <form class="shop-paypal-form" action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+                <input type="hidden" name="cmd" value="_xclick">
+                <input type="hidden" name="business" value="{{ site.paypal_business | escape }}">
+                <input type="hidden" name="lc" value="US">
+                <input type="hidden" name="item_name" value="{{ product.title | escape }}">
+                <input type="hidden" name="item_number" value="{{ product.sku | default: product.title | escape }}">
+                <input type="hidden" name="amount" value="{{ checkout_price }}">
+                <input type="hidden" name="currency_code" value="{{ product_currency | escape }}">
+                <input type="hidden" name="button_subtype" value="services">
+                <input type="hidden" name="no_note" value="0">
+                <input type="hidden" name="no_shipping" value="1">
+                <input type="hidden" name="bn" value="PP-BuyNowBF:btn_buynow_SM.gif:NonHostedGuest">
+                <button class="shop-buy-button" type="submit">Buy with PayPal <span aria-hidden="true">↗</span></button>
+              </form>
+            {% endif %}
           </article>
         {% endfor %}
       </div>

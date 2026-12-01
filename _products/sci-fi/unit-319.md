@@ -4,7 +4,6 @@ description: A 3D sci-fi character study of a battle-worn soldier, shown in a cl
 added_on: "0000-00-00"
 category: Sci-fi
 sale_price: 60
-stripe_payment_link: https://buy.stripe.com/14A6oIbkL7vAefegRYfIs05
 order: 2
 images:
   - src: /assets/img/shop/sci-fi/319.jpg

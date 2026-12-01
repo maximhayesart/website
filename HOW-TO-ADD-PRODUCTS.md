@@ -2,7 +2,7 @@
 
 The site uses GitHub Pages' built-in Jekyll build. Shop products are Markdown documents in `_products/<category-slug>/`; the shared Jekyll layouts generate their product detail pages and category grids. Portfolio entries remain in the separate portfolio section in `index.html`.
 
-These pages are a static catalogue and display product information and prices; no checkout or payment processor is configured.
+The shop layouts submit PayPal's hosted Buy Now form using `paypal_business` from `_config.yml`. Set `price` or `sale_price` on a product to show its checkout button; when both are present, PayPal receives the sale price.
 
 The supplied workspace had no `arts/assets/works` tree or existing Markdown parser, so the GitHub Pages source is the website root: product images go in `assets/img/shop/<category-slug>/`, and products go in Jekyll's `_products/` collection. The browser path for an image is `/assets/img/...`.
 

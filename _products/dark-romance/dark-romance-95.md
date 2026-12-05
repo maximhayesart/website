@@ -1,5 +1,5 @@
 ---
-title: Dark Romance 95
+title: Dark Romance
 description: A dark romance artwork featuring a tattooed, helmeted biker.
 added_on: "2026-12-05"
 price: 95
@@ -11,3 +11,4 @@ images:
     alt: Tattooed biker in a black helmet flexing beside a motorcycle.
     order: 1
 ---
+
